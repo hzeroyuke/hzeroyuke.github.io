@@ -616,44 +616,76 @@ section { margin-bottom: 46px; scroll-margin-top: 4.5rem; }
 }
 .skill-val { flex: 1; color: var(--soft); }
 
-/* ---------- EDUCATION ---------- */
-.misc .edu { margin-bottom: 18px; }
-.misc .edu li {
-  display: flex;
-  align-items: flex-start;
-  gap: 18px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
+/* ---------- EXPERIENCE / TIMELINE ---------- */
+.timeline {
+  list-style: none;
+  margin: 6px 0 18px;
+  padding: 0;
+  position: relative;
 }
-.misc .edu li:last-child { border-bottom: none; }
-.edu-logo {
-  width: 52px;
-  height: 52px;
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--line);
+}
+.tl-item {
+  position: relative;
+  padding: 0 0 26px 30px;
+}
+.tl-item:last-child { padding-bottom: 4px; }
+.tl-dot {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  box-sizing: border-box;
+}
+.tl-current .tl-dot {
+  background: var(--pop-blue);
+  border-color: var(--pop-blue);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.tl-date {
+  display: block;
+  font-family: var(--font-ui);
+  color: var(--faint);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.tl-current .tl-date { color: var(--pop-blue); }
+.tl-body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.tl-logo {
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.edu-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.edu-text { font-size: 1rem; color: var(--soft); line-height: 1.55; }
-.edu-text strong {
+.tl-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.tl-text { font-size: 1rem; color: var(--soft); line-height: 1.55; }
+.tl-text strong {
   font-family: var(--font-display);
   font-size: 1.12rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
-.edu-date {
-  font-family: var(--font-ui);
-  color: var(--faint);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  margin-left: 6px;
-}
-.edu-advisor { font-size: 0.9rem; color: var(--faint); }
-.edu-advisor a { color: var(--soft); border-bottom: none; }
-.edu-advisor a:hover { color: var(--pop-blue); border-bottom: 1px solid var(--pop-blue); }
 
 /* ---------- HONORS ---------- */
 .misc .honors { list-style: none; }
