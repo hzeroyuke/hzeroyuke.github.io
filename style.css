@@ -749,6 +749,70 @@ footer {
 
 .pub-thumb.center { align-self: center; }
 
+/* ---------- INLINE AFFILIATION LOGOS ---------- */
+.inline-logo {
+  height: 1.1em;
+  width: auto;
+  display: inline-block;
+  vertical-align: -0.18em;
+  margin-right: 0.3em;
+  border-radius: 3px;
+}
+
+/* ---------- OPEN-SOURCE PROJECT CARDS ---------- */
+.pub.oss {
+  grid-template-columns: 64px 1fr;
+  gap: 1.2rem;
+}
+.oss-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  margin-top: 0.35rem;
+}
+.oss-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s var(--ease);
+}
+.pub.oss:hover .oss-logo img { transform: scale(1.07); }
+
+.badge.stars {
+  gap: 0.32rem;
+  color: var(--pop-amber);
+  background: rgba(224, 161, 43, 0.12);
+  border: 1.5px solid rgba(224, 161, 43, 0.55);
+}
+.badge.stars svg { flex: none; }
+
+.oss-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 12px;
+}
+.oss-tags .tag {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--faint);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  padding: 0.22rem 0.6rem;
+  border-radius: 40px;
+}
+
+@media (max-width: 640px) {
+  .pub.oss { grid-template-columns: 48px 1fr; gap: 0.9rem; }
+  .oss-logo { width: 48px; height: 48px; border-radius: 10px; }
+}
+
 /* ---- Blog page ---- */
 .blog-tags {
   font-family: var(--font-ui);

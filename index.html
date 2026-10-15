@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght,WONK@0,9..144,300..900,0;0,9..144,300..900,1;1,9..144,300..900,0&family=Newsreader:ital,opsz,wght@0,6..72,200..600;1,6..72,200..600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -42,8 +42,11 @@
   <section class="about" id="about">
     <p class="bio">
       I am a first-year Master's student at <strong>ZIP Lab</strong>,
-      <strong>Zhejiang University</strong>.
-      I earned my B.Eng. in Software Engineering at Zhejiang University in 2026.
+      <strong><img class="inline-logo" src="assets/zju.png" alt="ZJU logo">Zhejiang University</strong>,
+      where I am fortunate to be advised by <a href="https://bohanzhuang.github.io/" target="_blank" rel="noopener">Prof. Bohan Zhuang</a>.
+      I earned my B.Eng. in Software Engineering at <strong><img class="inline-logo" src="assets/zju.png" alt="ZJU logo">Zhejiang University</strong> in 2026.
+      I am currently a research intern at <strong><img class="inline-logo" src="assets/msra.svg" alt="MSRA logo">Microsoft Research Asia (MSRA)</strong>,
+      working under the guidance of <a href="https://www.microsoft.com/en-us/research/people/yifanyang/" target="_blank" rel="noopener">Yifan Yang</a>.
     </p>
     <p class="bio">
       My research interests include <strong>Agents</strong>, <strong>World Models</strong>,
@@ -59,6 +62,7 @@
   <section class="news" id="news">
     <h2>News</h2>
     <ul>
+      <li><span class="date">2026.10</span> Joined <strong>Microsoft Research Asia</strong> as a Research Intern in the Visual Computing Group.</li>
       <li><span class="date">2026.09</span> Started my Master's at <strong>Zhejiang University</strong>, ZIP Lab.</li>
       <li><span class="date">2026.06</span> <em>WorldOlympiad</em> released on arXiv.</li>
       <li><span class="date">2026.06</span> Received my B.Eng. in Software Engineering from <strong>Zhejiang University</strong>.</li>
@@ -97,12 +101,29 @@
   <section class="pubs" id="opensource">
     <h2>Open-Source Projects</h2>
 
-    <div class="pub no-thumb">
+    <div class="pub oss">
+      <div class="oss-logo"><img src="assets/logo_loopx.png" alt="LoopX logo"></div>
+      <div class="pub-body">
+        <p class="pub-title"><a href="https://github.com/loopx-project/loopx" target="_blank" rel="noopener">LoopX: An Open, Local-First Control Plane for Long-Horizon Agents</a></p>
+        <p class="pub-venue">
+          <span class="badge contrib">Contributor</span>
+          <span class="badge stars"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg><span class="star-count" data-repo="loopx-project/loopx">6.3k</span></span>
+        </p>
+        <p class="pub-tldr">A control plane with a durable state kernel for long-horizon agents and teams — keeping goals, decisions and evidence across sessions so agent work keeps moving with less human attention. Works with Codex, Claude Code and other runtimes.</p>
+        <p class="oss-tags"><span class="tag">AI Agents</span><span class="tag">Long-Horizon</span><span class="tag">Multi-Agent</span><span class="tag">Agent Loop</span><span class="tag">Workflow Automation</span></p>
+      </div>
+    </div>
+
+    <div class="pub oss">
+      <div class="oss-logo"><img src="assets/logo_opendcai.png" alt="OpenDCAI logo"></div>
       <div class="pub-body">
         <p class="pub-title"><a href="https://github.com/OpenDCAI/OpenWorldLib" target="_blank" rel="noopener">OpenWorldLib: A Unified Codebase and Definition of Advanced World Models</a></p>
-        <p class="pub-venue"><span class="badge contrib">Contributor</span></p>
+        <p class="pub-venue">
+          <span class="badge contrib">Contributor</span>
+          <span class="badge stars"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25z"/></svg><span class="star-count" data-repo="OpenDCAI/OpenWorldLib">882</span></span>
+        </p>
         <p class="pub-tldr">A unified, extensible codebase for advanced world models from the OpenDCAI community, standardizing model definitions, training and evaluation across fragmented world-model research.</p>
-        <p class="pub-links"><a href="https://github.com/OpenDCAI/OpenWorldLib" target="_blank" rel="noopener">Code</a> <span class="sep">·</span> <a href="https://arxiv.org/abs/2604.04707" target="_blank" rel="noopener">Paper</a></p>
+        <p class="oss-tags"><span class="tag">World Models</span><span class="tag">Unified Framework</span><span class="tag">Inference Framework</span><span class="tag">Diffusion Models</span></p>
       </div>
     </div>
   </section>
@@ -153,5 +174,19 @@
 
   </main>
 </div>
+
+<script>
+// Refresh GitHub star counts (falls back to static values on failure)
+document.querySelectorAll('.star-count[data-repo]').forEach(function (el) {
+  fetch('https://api.github.com/repos/' + el.dataset.repo)
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || typeof d.stargazers_count !== 'number') return;
+      var n = d.stargazers_count;
+      el.textContent = n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
+    })
+    .catch(function () {});
+});
+</script>
 </body>
 </html>
