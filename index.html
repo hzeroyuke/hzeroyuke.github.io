@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght,WONK@0,9..144,300..900,0;0,9..144,300..900,1;1,9..144,300..900,0&family=Newsreader:ital,opsz,wght@0,6..72,200..600;1,6..72,200..600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -62,6 +62,7 @@
   <section class="news" id="news">
     <h2>News</h2>
     <ul>
+      <li><span class="date">2026.11</span> <span>We released <a href="https://arxiv.org/abs/2611.41757" target="_blank" rel="noopener"><em>WorldOlympiad 2.0</em></a>, a benchmark for embodied world models, with a public <a href="https://huggingface.co/datasets/Chengzhiwww/WorldOlympiad2.0" target="_blank" rel="noopener">dataset</a> and <a href="https://huggingface.co/spaces/Chengzhiwww/WorldOlympiad2.0-Leaderboard" target="_blank" rel="noopener">leaderboard</a>.</span></li>
       <li><span class="date">2026.11</span> <a href="https://ziplab.co/History-Forcing-Project-Page/" target="_blank" rel="noopener"><em>History Forcing</em></a> released on arXiv, with code, model checkpoints and datasets.</li>
       <li><span class="date">2026.10</span> Joined <strong>Microsoft Research Asia</strong> as a Research Intern in the Visual Computing Group.</li>
       <li><span class="date">2026.09</span> Started my Master's at <strong>Zhejiang University</strong>, ZIP Lab.</li>
@@ -76,10 +77,21 @@
 
     <div class="thread">
       <div class="pub">
-        <div class="pub-thumb"><img src="assets/fig_history_forcing.webp" alt="History Forcing improves long-video consistency and out-of-sight scene evolution" width="2600" height="1019" loading="lazy"></div>
+        <div class="pub-thumb center"><img src="assets/fig_worldolympiad_v2.webp" alt="WorldOlympiad 2.0 workflow for generating tasks and evaluating robot trajectories" width="800" height="401" loading="lazy"></div>
+        <div class="pub-body">
+          <p class="pub-title"><a href="https://arxiv.org/abs/2611.41757" target="_blank" rel="noopener">WorldOlympiad 2.0: Evaluating Embodied World Models with a Self-Evolving Agent Harness and Continuous Action Evaluation</a></p>
+          <p class="pub-authors">Chengzhi&nbsp;Wang, <strong>Yuke Zhao</strong>, Zanyang&nbsp;Huang, Zeyu&nbsp;Zhang,<span class="more-authors"> Shiyuan&nbsp;Zhang, Weijie&nbsp;Wang, Akide&nbsp;Liu,</span> et&nbsp;al.</p>
+          <p class="pub-venue"><span class="badge cofirst-b">Co-First Author</span> <span class="badge report">Preprint</span></p>
+          <p class="pub-tldr">An agent generates tasks and checks them in simulation. The benchmark then reconstructs robot motion from video to score path accuracy and timing separately, revealing errors that visual ratings miss.</p>
+          <p class="pub-links"><a href="https://arxiv.org/abs/2611.41757" target="_blank" rel="noopener">Paper</a> <span class="sep">·</span> <a href="https://alibaba-damo-academy.github.io/WorldOlympiad/#v2" target="_blank" rel="noopener">Project</a> <span class="sep">·</span> <a href="https://github.com/alibaba-damo-academy/WorldOlympiad" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </div>
+
+      <div class="pub">
+        <div class="pub-thumb center"><img src="assets/fig_history_forcing.webp" alt="History Forcing improves long-video consistency and out-of-sight scene evolution" width="2600" height="1019" loading="lazy"></div>
         <div class="pub-body">
           <p class="pub-title"><a href="https://arxiv.org/abs/2611.02782" target="_blank" rel="noopener">History Forcing: Distilling History-Dependent Continuations for Long-Horizon Video World Models</a></p>
-          <p class="pub-authors">Hangyi Kuang, Chengzhi Wang, Yefei He, Weijie Wang, <strong>Yuke Zhao</strong>, Zhuokun Chen, Zisu Huang, Yifan Yang, Xiaoxuan He, Feng Chen, Bohan Zhuang</p>
+          <p class="pub-authors">Hangyi&nbsp;Kuang, Chengzhi&nbsp;Wang, Yefei&nbsp;He, Weijie&nbsp;Wang, <strong>Yuke Zhao</strong>,<span class="more-authors"> Zhuokun&nbsp;Chen, Zisu&nbsp;Huang,</span> et&nbsp;al.</p>
           <p class="pub-venue"><span class="badge report">Preprint</span></p>
           <p class="pub-tldr">An on-policy distillation framework that contrasts teacher predictions with and without informative history to improve long-video consistency and plausible out-of-sight scene evolution in few-step autoregressive video world models.</p>
           <p class="pub-links"><a href="https://arxiv.org/abs/2611.02782" target="_blank" rel="noopener">Paper</a> <span class="sep">·</span> <a href="https://ziplab.co/History-Forcing-Project-Page/" target="_blank" rel="noopener">Project</a> <span class="sep">·</span> <a href="https://github.com/ziplab/History-Forcing" target="_blank" rel="noopener">Code</a></p>
@@ -90,7 +102,7 @@
         <div class="pub-thumb center"><img src="assets/fig_worldolympiad.png" alt="WorldOlympiad"></div>
         <div class="pub-body">
           <p class="pub-title"><a href="https://arxiv.org/abs/2606.11129" target="_blank" rel="noopener">WorldOlympiad: Can Your World Model Survive a Triathlon?</a></p>
-          <p class="pub-authors"><strong>Yuke Zhao</strong>, Wangbo Zhao, Weijie Wang, Zeyu Zhang, Dakai An, Akide Liu, Yinghao Yu, Jiasheng Tang, Fan Wang, Wei Wang, Bohan Zhuang</p>
+          <p class="pub-authors"><strong>Yuke Zhao</strong>, Wangbo&nbsp;Zhao, Weijie&nbsp;Wang, Zeyu&nbsp;Zhang, Dakai&nbsp;An,<span class="more-authors"> Akide&nbsp;Liu, Yinghao&nbsp;Yu,</span> et&nbsp;al.</p>
           <p class="pub-venue"><span class="badge first">First Author</span> <span class="badge report">Preprint</span></p>
           <p class="pub-tldr">A triathlon-style benchmark built from 1,000 long videos that diagnoses video world models on physical faithfulness, geometric consistency and interaction fidelity, revealing systematic failure modes across 8 state-of-the-art pipelines.</p>
           <p class="pub-links"><a href="https://arxiv.org/abs/2606.11129" target="_blank" rel="noopener">Paper</a> <span class="sep">·</span> <a href="https://github.com/alibaba-damo-academy/WorldOlympiad" target="_blank" rel="noopener">Code</a></p>
@@ -101,7 +113,7 @@
         <div class="pub-thumb"><img src="assets/fig_tempflow.png" alt="TempFlow-GRPO"></div>
         <div class="pub-body">
           <p class="pub-title"><a href="https://arxiv.org/abs/2508.04324" target="_blank" rel="noopener">TempFlow-GRPO: When Timing Matters for GRPO in Flow Models</a></p>
-          <p class="pub-authors">Xiaoxuan He, Siming Fu, <strong>Yuke Zhao</strong>, Wanli Li, Jian Yang, Dacheng Yin, Fengyun Rao, Bo Zhang</p>
+          <p class="pub-authors">Xiaoxuan&nbsp;He, Siming&nbsp;Fu, <strong>Yuke Zhao</strong>, Wanli&nbsp;Li, Jian&nbsp;Yang,<span class="more-authors"> Dacheng&nbsp;Yin,</span> et&nbsp;al.</p>
           <p class="pub-venue"><span class="badge conf">ICLR 2026 Poster</span></p>
           <p class="pub-tldr">A temporally-aware RL framework for flow-matching models, using trajectory branching and noise-aware weighting for stabler alignment.</p>
           <p class="pub-links"><a href="https://arxiv.org/abs/2508.04324" target="_blank" rel="noopener">Paper</a> <span class="sep">·</span> <a href="https://tempflowgrpo.github.io/" target="_blank" rel="noopener">Project</a> <span class="sep">·</span> <a href="https://github.com/Shredded-Pork/TempFlow-GRPO" target="_blank" rel="noopener">Code</a></p>
@@ -181,7 +193,7 @@
   </section>
 
   <footer>
-    <p>Last updated November 2026 · Built with plain HTML/CSS.</p>
+    <p>Last updated December 2026 · Built with plain HTML/CSS.</p>
   </footer>
 
   </main>
