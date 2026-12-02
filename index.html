@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yuke Zhao</title>
-<meta name="description" content="Yuke Zhao — Master's student at Zhejiang University, ZIP Lab. Agents, World Models, Multimodal.">
+<meta name="description" content="Yuke Zhao studies agent training and harness design for long-horizon tasks in the real world, along with multimodal understanding and generation, at Zhejiang University's ZIP Lab.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght,WONK@0,9..144,300..900,0;0,9..144,300..900,1;1,9..144,300..900,0&family=Newsreader:ital,opsz,wght@0,6..72,200..600;1,6..72,200..600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -49,10 +49,9 @@
       working under the guidance of <a href="https://www.microsoft.com/en-us/research/people/yifanyang/" target="_blank" rel="noopener">Yifan Yang</a>.
     </p>
     <p class="bio">
-      My research interests include <strong>Agents</strong>, <strong>World Models</strong>,
-      and <strong>Multimodal</strong> understanding and generation. I am particularly
-      interested in how agents can carry out <strong>long-horizon tasks in the real world</strong>,
-      as well as in <strong>vision-related tasks</strong>.
+      I work on <strong>agents for long-horizon tasks in the real world</strong>. I study how training
+      and harness design can help agents perform better on these tasks and work together more effectively.
+      I am also interested in <strong>multimodal understanding and generation</strong>.
     </p>
     <p class="bio bio-cta">
       Feel free to <a href="mailto:yukezhao37@gmail.com">reach out</a> if you'd like to discuss research or collaborate.
@@ -62,8 +61,7 @@
   <section class="news" id="news">
     <h2>News</h2>
     <ul>
-      <li><span class="date">2026.11</span> <span>We released <a href="https://arxiv.org/abs/2611.41757" target="_blank" rel="noopener"><em>WorldOlympiad 2.0</em></a>, a benchmark for embodied world models, with a public <a href="https://huggingface.co/datasets/Chengzhiwww/WorldOlympiad2.0" target="_blank" rel="noopener">dataset</a> and <a href="https://huggingface.co/spaces/Chengzhiwww/WorldOlympiad2.0-Leaderboard" target="_blank" rel="noopener">leaderboard</a>.</span></li>
-      <li><span class="date">2026.11</span> <a href="https://ziplab.co/History-Forcing-Project-Page/" target="_blank" rel="noopener"><em>History Forcing</em></a> released on arXiv, with code, model checkpoints and datasets.</li>
+      <li><span class="date">2026.12</span> <span>We released <a href="https://microsoft.github.io/FreeHand/" target="_blank" rel="noopener"><em>Freehand</em></a>, a minimal harness that lets agents write their own tools and decide what to keep in context.</span></li>
       <li><span class="date">2026.10</span> Joined <strong>Microsoft Research Asia</strong> as a Research Intern in the Visual Computing Group.</li>
       <li><span class="date">2026.09</span> Started my Master's at <strong>Zhejiang University</strong>, ZIP Lab.</li>
       <li><span class="date">2026.06</span> <em>WorldOlympiad</em> released on arXiv.</li>
@@ -76,6 +74,17 @@
     <h2>Research</h2>
 
     <div class="thread">
+      <div class="pub">
+        <div class="pub-thumb center"><img src="assets/freehand-harness/harness-overview.png" alt="Freehand gives the agent a shell and editable context in place of preset tools and automatic compaction" width="3750" height="1265" loading="lazy"></div>
+        <div class="pub-body">
+          <p class="pub-title"><a href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener">Freehand: The Bitter Lesson Comes to Agent Harnesses</a></p>
+          <p class="pub-authors">Zezi&nbsp;Zeng, <strong>Yuke Zhao</strong>, Muzhao&nbsp;Tian, Yifan&nbsp;Yang,<span class="more-authors"> Qi&nbsp;Dai, Bei&nbsp;Liu, Kai&nbsp;Qiu,</span> et&nbsp;al.</p>
+          <p class="pub-venue"><span class="badge cofirst-b">Co-First Author</span> <span class="badge report">Preprint</span></p>
+          <p class="pub-tldr">Freehand gives agents a shell and lets them manage their own context. Across 11 settings, frontier models scored 5.1 points higher on average than with their default harnesses, at 49% lower cost. Weaker models still did better with their default harnesses.</p>
+          <p class="pub-links"><a href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener">Paper</a> <span class="sep">·</span> <a href="https://microsoft.github.io/FreeHand/" target="_blank" rel="noopener">Project</a> <span class="sep">·</span> <a href="https://github.com/microsoft/FreeHand" target="_blank" rel="noopener">Code</a> <span class="sep">·</span> <a href="freehand-harness.html">Blog</a></p>
+        </div>
+      </div>
+
       <div class="pub">
         <div class="pub-thumb center"><img src="assets/fig_worldolympiad_v2.webp" alt="WorldOlympiad 2.0 workflow for generating tasks and evaluating robot trajectories" width="800" height="401" loading="lazy"></div>
         <div class="pub-body">

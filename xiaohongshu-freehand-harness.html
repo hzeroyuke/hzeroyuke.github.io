@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freehand Harness · 小红书图文版</title>
+<link rel="stylesheet" href="style.css?v=11">
+<style>
+/* Each sheet scales as a unit so the HTML and exported cards have the same line breaks. */
+body { background:#ebeae7; color:#242726; font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif; }
+body::before { display:none; }
+.capture-deck { display:grid; justify-items:center; gap:32px; padding:32px 12px; }
+.capture-frame { width:min(100%,1080px); min-width:0; container-type:inline-size; }
+.capture-page {
+  width:100%; aspect-ratio:3/4; margin:0; padding:5.7cqw 6.7cqw 7.5cqw;
+  position:relative; background:white; box-shadow:0 6px 25px #20231c12;
+}
+.capture-label,.capture-footer,.article-kicker,.article-meta,.paper-link,.article-citation {
+  font-family:"SFMono-Regular",Menlo,Consolas,"PingFang SC",monospace;
+}
+.capture-label,.capture-footer { display:flex; align-items:baseline; justify-content:space-between; }
+.capture-label {
+  margin-bottom:3.7cqw; padding-bottom:1.05cqw; border-bottom:.2cqw solid var(--ink);
+  color:var(--pop-blue); font-size:1.65cqw; line-height:1.25; font-weight:700; letter-spacing:.065em; text-transform:uppercase;
+}
+.capture-label span:last-child { color:#565e64; }
+.capture-footer {
+  position:absolute; inset:auto 6.7cqw 2.85cqw; margin:0; padding-top:1.15cqw; border-top:.1cqw solid var(--line);
+  font-size:1.4cqw; line-height:1.3; color:#626971; letter-spacing:.035em;
+}
+.article-head { margin:0 0 3.8cqw; }
+.article-kicker { font-size:1.55cqw; letter-spacing:.08em; }
+.article-title {
+  color:var(--ink); margin:1.9cqw 0 1.65cqw; font:500 8.5cqw/1 Georgia,"Songti SC",serif;
+  letter-spacing:-.055em; white-space:normal;
+}
+.article-dek { max-width:22em; margin:0 0 1.6cqw; color:var(--ink); font-size:3.7cqw; line-height:1.45; white-space:normal; }
+.article-meta { color:#656b6d; font-size:1.55cqw; gap:1cqw; }
+.article-body { max-width:none; font-size:var(--body,2.85cqw); line-height:1.56; }
+.article-body p,.article-body li,.article-body blockquote { color:#313632; }
+.article-body p { margin:0 0 1.55cqw; }
+.article-body h2,.article-body h3 {
+  color:var(--ink); font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif; text-wrap:balance;
+}
+.article-body h2 {
+  margin:2.9cqw 0 1.9cqw; padding:0 0 .65cqw; font-size:4.25cqw; font-weight:600; line-height:1.22;
+  border-bottom:.14cqw solid var(--ink); letter-spacing:-.035em;
+}
+.article-body h2::before { width:.4em; height:.4em; vertical-align:.04em; }
+.article-body h3 { margin:2.15cqw 0 1cqw; font-size:3.6cqw; letter-spacing:-.02em; line-height:1.25; }
+.article-body > :first-child { margin-top:0; }
+.article-body > :last-child { margin-bottom:0; }
+.article-body ul { margin:.6cqw 0 1.45cqw; padding-left:3.25cqw; }
+.article-body ul ul { margin:0; }
+.article-body li { padding:.28cqw 0; }
+.article-body blockquote,.article-code {
+  margin:1.65cqw 0; padding:1.15cqw 1.7cqw; border-left:.34cqw solid var(--pop-amber); background:#fbf6e8;
+}
+.article-body blockquote { font-size:.94em; line-height:1.5; }
+.article-code { font:2.4cqw/1.58 Menlo,monospace; color:#403e37; white-space:pre-wrap; overflow-wrap:anywhere; }
+.article-code code { font:inherit; }
+.article-citation { font-size:.87em; }
+.article-figure { margin:2.05cqw 0; padding:.7cqw; border:.1cqw solid var(--line); background:white; }
+.article-figure a,.article-figure img { display:block; }
+.article-figure img { width:100%; height:auto; }
+[data-card="results"] .article-body > p:first-child { font-size:1.13em; color:var(--ink); }
+[data-card="context"] .article-figure { width:81%; margin:3cqw auto; }
+.panel-pair { display:block; overflow:hidden; }
+.panel-pair + .panel-pair { margin-top:.8cqw; }
+.panel-pair img { width:200%; max-width:none; }
+.panel-pair + .panel-pair img { transform:translateX(-50%); }
+[data-card="vision"] .article-figure { width:71%; margin:0 auto 1.4cqw; }
+[data-card="overview"] { --body:2.6cqw; }
+[data-card="overview"] .capture-label { margin-bottom:2.45cqw; }
+[data-card="overview"] .article-head { margin-bottom:2.3cqw; }
+[data-card="overview"] .article-dek strong { font-weight:600; }
+[data-card="bitter"],[data-card="results"],[data-card="context"] { --body:3.04cqw; }
+[data-card="vision"],[data-card="frontier"] { --body:2.7cqw; }
+[data-card="future"] { --body:2.58cqw; }
+ol.article-references { padding-left:4cqw; margin:0; font-size:2.13cqw; line-height:1.36; }
+ol.article-references li { padding:.42cqw 0 .42cqw .15cqw; }
+.article-references a { color:#235b87; text-decoration:none; overflow-wrap:anywhere; }
+.article-references a[href^="#"] { opacity:0; }
+.article-references li:hover a[href^="#"],.article-references a:focus-visible { opacity:1; }
+.paper-link { font-size:1.95cqw; line-height:1.4; }
+.paper-link a { color:var(--pop-blue); }
+body.capture-single { background:white; }
+.capture-single .capture-deck { display:block; padding:0; }
+.capture-single .capture-frame:not(.is-selected) { display:none; }
+.capture-single .capture-page { box-shadow:none; }
+@media print {
+  @page { size:1080px 1440px; margin:0; }
+  .capture-deck { display:block; padding:0; }
+  .capture-frame { width:1080px; break-after:page; }
+  .capture-frame:last-child { break-after:auto; }
+  .capture-page { box-shadow:none; print-color-adjust:exact; }
+}
+</style>
+</head>
+<body>
+<main class="capture-deck">
+  <div class="capture-frame"><section class="capture-page" data-card="overview" aria-label="第 1 页">
+    <div class="capture-label"><span>Freehand / Overview</span><span>01 / 09</span></div>
+    <header class="article-head">
+        <p class="article-kicker">Research note / December 2026</p>
+        <h1 class="article-title">Freehand Harness</h1>
+        <p class="article-dek">对于现在的前沿模型而言，<br><strong>harness可能已经从拐杖变成了囚笼</strong></p>
+        <p class="article-meta"><span>Yuke Zhao</span><span class="sep">·</span><span>研究笔记</span></p>
+      </header>
+    <div class="article-body">
+      <p>本文主要是来宣传一下帮朋友完成的工作，Freehand，顺便讲一下我们实验上的发现和一些思考</p>
+      <p>现阶段，Harness对于LLM的影响越发关键了，大家尝试了各种Harness的优化的方案，有各种各样的思路，但是往往发现，设计一些机制对于单个Benchmark提分非常容易，但是难以找到一个Harness的改进方案，对于所有的Benchmark都能提分，我们也一直很想从更原理的角度出发提出一些设计。</p>
+      <p>Freehand是我们最近的一个探索，极简风格的Harness，删繁就简，不提供任何定制工具，上下文管理机制，以及不在系统提示词里面注入任何人类先验。整个Harness不提供先验，仅仅讲清楚模型的Ownership，也即模型自己能够调度的资源</p>
+      <figure class="article-figure">
+          <a href="assets/freehand-harness/harness-overview.png"><img src="assets/freehand-harness/harness-overview.png" width="3750" height="1265" alt="常见 Harness 提供任务指令、预设工具和自动压缩；Freehand 只描述运行环境，模型通过 Bash 执行任务并管理上下文。"></a>
+        </figure>
+    </div>
+    <footer class="capture-footer"><span>Freehand Harness · Yuke Zhao</span><span>01 / 09</span></footer>
+  </section></div>
+
+  <div class="capture-frame"><section class="capture-page" data-card="bitter" aria-label="第 2 页">
+    <div class="capture-label"><span>Harness / Bitter Lesson</span><span>02 / 09</span></div>
+    <div class="article-body">
+      <h2 id="bitter-lesson">1. Harness设计的Bitter Lesson</h2>
+      <p>在执行任务中，人们可能喜欢先做计划，再执行于是我们有了先规划和执行的机制（Claude Code）；在操作文件的时候，我们希望有一个读文件写文件的工具，于是我们有read/write tools（Pi/Claude Code/and so on）</p>
+      <p>而从Bitter Lesson的视角来看，人类设计的任务思路以及构建的工具，在早期会是模型的臂助，但是随着模型的能力变强就变成了模型的阻碍</p>
+      <p>典型的以DSH的Case为例 <sup><a id="cite-1" class="article-citation" href="#ref-1" aria-label="参考资料 1：DeepSeek Harness">[1]</a></sup> ，其中存在如下这种设计</p>
+      <pre class="article-code"><code class="language-bash">  • “读文件用 read 不要用 cat，改文件前必须先 read 再调结构化 edit”；
+  • “长耗时任务后台运行后，用 job_output/job_kill 跟踪，严禁在循环里 sleep 忙等”；
+  • “复杂多步任务用 create_goal 和 todo_write 维护状态”。</code></pre>
+      <p>这种设计不仅占据模型的上下文，也一定程度上非常不优雅，我们理所当然的认为这种设计是可以纳入模型的训练中的，很自然地纳入到模型的参数中，就比如早期GPT还是区分GPT-xxx和GPT-xxx-codex的时候，你会发现在系统提示词里面，codex模型的系统提示词会比没有codex的模型更精简<sup><a id="cite-2" class="article-citation" href="#ref-2" aria-label="参考资料 2：Codex">[2]</a></sup>，恰是因为训练把系统提示词里的内容内化进去了</p>
+    </div>
+    <footer class="capture-footer"><span>Freehand Harness · Yuke Zhao</span><span>02 / 09</span></footer>
+  </section></div>
+
+  <div class="capture-frame"><section class="capture-page" data-card="results" aria-label="第 3 页">
+    <div class="capture-label"><span>Freehand / Benchmarks</span><span>03 / 09</span></div>
+    <div class="article-body">
+      <p>那么更进一步，现有的Harness设计，有什么是不能内化进参数的呢，或者说对于前沿模型来说，真的还有哪些设计是没有学习进入参数的吗，这就有了Freehand的实验</p>
+      <figure class="article-figure">
+          <a href="assets/freehand-harness/astra-benchmarks.png"><img src="assets/freehand-harness/astra-benchmarks.png" width="1129" height="717" alt="同一个 GPT-6-astra 在五个 benchmark 上的得分和单任务成本：相较 Codex，Freehand 在图中五项任务上得分提高、成本下降。"></a>
+        </figure>
+      <blockquote>更多详细的得分和模型可以参考论文原文</blockquote>
+      <p>我们不仅发现了前沿模型离开Harness设计之后效果不降反增，并且发现模型脱离了现有的Harness反而变得更加高效。</p>
+    </div>
+    <footer class="capture-footer"><span>Freehand Harness · Yuke Zhao</span><span>03 / 09</span></footer>
+  </section></div>
+
+  <div class="capture-frame"><section class="capture-page" data-card="aware" aria-label="第 4 页">
+    <div class="capture-label"><span>Harness Aware / Tools</span><span>04 / 09</span></div>
+    <div class="article-body">
+      <h2 id="harness-aware">2. 从Harness Aware中受益</h2>
+      <p>将各种Harness的设计去掉，其实就是把本身Harness辅助模型完成的内容，让模型自己来完成，也就是所谓的Harness Aware，我们从主要三个组件来看看这个设计的收益</p>
+      <h3>MCP -&gt; Bash Only</h3>
+      <p>MCP 是现在大家通用的工具协议，基本在MCP刚出的我就研究过这玩意，但是就有很多工作研究如何让MCP更好用，其中我当时看到一些有趣的工作，已经开始让模型自己修改MCP的定义，这一般出于这些考量</p>
+      <ul>
+          <li>模型工具的后端可能会出错，比如一个查询天气的MCP，可能某天提供服务的公司挂了，或者把接口迁移了；当时有一些工作提出了让agent自己检查MCP的这些做法 <sup><a id="cite-3" class="article-citation" href="#ref-3" aria-label="参考资料 3：ToolSandbox">[3]</a></sup></li>
+          <li>模型工具的描述跟不上模型的迭代，哪怕在25年早期那个时候都已经有了成千上万的MCP，而对于弱的模型可能需要对工具有详细的描述，而对强的模型可能这种细致就是在浪费上下文；因此也有一些工作提出了要让模型自己来写MCP的描述 <sup><a id="cite-4" class="article-citation" href="#ref-4" aria-label="参考资料 4：Alita">[4]</a></sup></li>
+        </ul>
+      <blockquote>注：本人没有记录当时具体看的那些文章，凭Agent搜索了一下关联文章，感兴趣的可以自行调研</blockquote>
+      <p>这些其实就是早期的Harness Aware的一些思路，我们在Freehand里面其实正是对这种做法的衍生，既然我们的工具可能出错可能不适配，我就让模型自己写工具，自己用，自己适配，自己放弃</p>
+    </div>
+    <footer class="capture-footer"><span>Freehand Harness · Yuke Zhao</span><span>04 / 09</span></footer>
+  </section></div>
+
+  <div class="capture-frame"><section class="capture-page" data-card="owner" aria-label="第 5 页">
+    <div class="capture-label"><span>Bash / Ownership</span><span>05 / 09</span></div>
+    <div class="article-body">
+      <p>实验表示，这种做法大幅降低模型工作时候需要的token，尤其是输入token，有一些很有趣的发现</p>
+      <figure class="article-figure">
+          <a href="assets/freehand-harness/rail-booking.png"><img src="assets/freehand-harness/rail-booking.png" width="2400" height="539" alt="订两张火车票的案例：Codex 逐次调用 GUI 工具，76 分钟后订票失败；Freehand 用 Bash 批量执行模型写的操作，21 分钟完成订票。"></a>
+        </figure>
+      <p>随着Astra这种模型拥有可以一次性输出几十上百行Bash的能力，人类越发难以设计对Agent有足够灵活度的工具，并且随着新一代模型的发布，每次重写所有的Skill和工具提示词也变得更加困难且不可延续，通过消融我们也发现，人类的设计的mcp工具是模型处理任务中严重浪费token的点之一</p>
+      <h3>System Prompt -&gt; Owner ship</h3>
+      <p>早期大家都研究过Claude Code/Codex的一些做法，包括现在Claude Code里面仍然有很多设计，比如需要模型先拆解任务，再具体的执行，包括更新的Harness DSH这种里面也包含这种内容</p>
+      <p>但是实际上，现在的模型完全够强，或者说它完全有潜力这么强，可以根据任务自动选择方案，对于复杂任务设计方案，再执行，对于简单任务直接执行，这也是我们发现的</p>
+      <p>比如在Automation Bench这种短程任务中，设计Task Plan和Update这些Plan变成了一种阻碍，使得token的开销变大</p>
+    </div>
+    <footer class="capture-footer"><span>Freehand Harness · Yuke Zhao</span><span>05 / 09</span></footer>
+  </section></div>
+
+  <div class="capture-frame"><section class="capture-page" data-card="context" aria-label="第 6 页">
+    <div class="capture-label"><span>Model-managed context</span><span>06 / 09</span></div>
+    <div class="article-body">
+      <h3>Auto Compact -&gt; Context Management</h3>
+      <p>我们要减轻Harness设计，上下文压缩机制自然也要去掉，我们把一切交给模型，我们外置了Context文件，可以让模型自己编辑它而完成任务</p>
+      <p>这个设计可能会让大家想到最近很火的Context Languge Model<sup><a id="cite-5" class="article-citation" href="#ref-5" aria-label="参考资料 5：Context Language Models">[5]</a></sup>，其实思路是一样的</p>
+      <figure class="article-figure">
+          <a href="assets/freehand-harness/context-as-file.png"><img src="assets/freehand-harness/context-as-file.png" width="654" height="114" alt="Context Language Models 示意图：模型对当前上下文文件执行变换，得到下一步的上下文文件。"></a>
+        </figure>
+      <p>Freehand这个工作统一视角下，同时交叉论证了众多工作中实验过的解决方案，从不同的角度出发，到达了同一个地方，这也是我很喜欢和信任这个工作的一点</p>
+      <p>甚至上面几种机制的耦合，发现了更多有趣的现象，比如说我们没有给给读图工具，构建了一个有趣的读图现象，模型会自己对图片进行一些处理，再编码之后放入上下文文件中，正是这些预处理再读图的机制，使得模型在同题上分数超过了其他Harness，再次论证模型自己管理工具，而不是信赖人类给他的工具</p>
+    </div>
+    <footer class="capture-footer"><span>Freehand Harness · Yuke Zhao</span><span>06 / 09</span></footer>
+  </section></div>
+
+  <div class="capture-frame"><section class="capture-page" data-card="vision" aria-label="第 7 页">
+    <div class="capture-label"><span>Image reading / Sub Agent</span><span>07 / 09</span></div>
+    <div class="article-body">
+      <figure class="article-figure">
+          <a href="assets/freehand-harness/image-reading.png"><span class="panel-pair"><img src="assets/freehand-harness/image-reading.png" width="2054" height="650" alt="模型自行读图的四步：检查运行环境、用 PIL 裁剪和拼图、把编码后的图片写入上下文，再根据读到的局部细节定位目标。"></span><span class="panel-pair"><img src="assets/freehand-harness/image-reading.png" width="2054" height="650" alt="" aria-hidden="true"></span></a>
+        </figure>
+      <p>关于实验改进的一些消融可以去参考论文原文，这里不多赘述</p>
+      <p>但是还有one more thing，这里有一个有趣的topic，在众多的组件中，现在还没被充分使用的组件其实是Sub Agent，模型几乎不会在不被要求的情况下启动Sub Agent，但是模型会在不被要求的情况下管理上下文，某种程度上来说，Sub Agent or Agent Swarm的能力还是一个没有完全被内化到我们所Access的前沿模型的参数里面的，这里也许可以做一些未来的探索</p>
+    </div>
+    <footer class="capture-footer"><span>Freehand Harness · Yuke Zhao</span><span>07 / 09</span></footer>
+  </section></div>
+
+  <div class="capture-frame"><section class="capture-page" data-card="frontier" aria-label="第 8 页">
+    <div class="capture-label"><span>Beyond frontier models</span><span>08 / 09</span></div>
+    <div class="article-body">
+      <h2 id="beyond-frontier">3. 在前沿模型之外</h2>
+      <p>不论是后训练如何，以及后训练Harness用的是什么，我们很惊喜的发现，在公众认知中的前沿模型，都可以在Freehand中超越，至少是不弱于Baseline，比如Astra，opus55，Gemini4系列</p>
+      <p>在同样的配置下，我们尚且不知晓这是因为训练数据分布或者只是单纯的参数没有达到那个点，对于弱模型我们发现一些现象，开源模型目前实验结果比较多的是DeepSeek V4.1 Flash，当然我们内部有更多的结果</p>
+      <ul>
+          <li>目前这些开源模型，几乎不会去做上下文管理，在同样的配置上面，现有的几百B的开源模型没有实现Context Aware
+            <ul>
+            <li>连锁反应也有，DS不会把图片塞入上下文工具中实现读图</li>
+          </ul></li>
+          <li>对于任务难度感知能力弱，开源模型，依赖于Harness给他提供的任务拆解，目标设计等要求；而无法像前沿模型一样动态感知任务的难与否，导致其对困难问题往往收缩较快，很快就提交了结果</li>
+        </ul>
+      <figure class="article-figure">
+          <a href="assets/freehand-harness/model-comparison.png"><img src="assets/freehand-harness/model-comparison.png" width="1017" height="384" alt="Terminal-Bench 4 上六个模型的对照：左侧三款换成 Freehand 后得分下降，右侧的 Gemini 4 Carbon、GPT-6-astra 和 Claude Opus 5.5 得分上升。"></a>
+        </figure>
+      <p>当然这部分的结论还有待更进一步的实验</p>
+    </div>
+    <footer class="capture-footer"><span>Freehand Harness · Yuke Zhao</span><span>08 / 09</span></footer>
+  </section></div>
+
+  <div class="capture-frame"><section class="capture-page" data-card="future" aria-label="第 9 页">
+    <div class="capture-label"><span>Takeaways / References</span><span>09 / 09</span></div>
+    <div class="article-body">
+      <h2 id="conclusion">4. 总结</h2>
+      <p>工作的主要结论就是需要尽可能让Model管理所有的事情，那么针对性的我们可能需要研究的是，目前什么东西还没有被，或者说没法被模型的参数内化</p>
+      <p>我思考了一下大致有一些有趣的topic</p>
+      <ul>
+          <li>OS的接口，当前作为数字agent的模型依然跑在操作系统上，但是现在的操作系统有众多设计使得其不够Agent Native</li>
+          <li>物理世界的接口，目前不太清楚模型能够以何种性质自己evo出来一个物理世界的接口，如果是人类设计的，如何设计得足够灵活也是一个问题</li>
+          <li>ReAct本身，ReAct本身是非常第一性原理的，但是也不妨大胆质疑一下hh</li>
+          <li>Multi-Agent，Gemini的anti-gravity的agent swarm，Claude Code的sub agent这些机制，如何更好地训入模型的参数重</li>
+        </ul>
+      <h2 id="references">参考资料</h2>
+      <p class="paper-link">Freehand 论文原文 · <a href="https://arxiv.org/abs/2612.02442">arXiv:2612.02442</a></p>
+      <ol class="article-references">
+          <li id="ref-1">DeepSeek Harness. <a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener">github.com/deepseek-ai/deepseek-harness</a> <a href="#cite-1" aria-label="返回正文引用 1">↩</a></li>
+          <li id="ref-2">Codex. <a href="https://github.com/openai/codex" target="_blank" rel="noopener">github.com/openai/codex</a> <a href="#cite-2" aria-label="返回正文引用 2">↩</a></li>
+          <li id="ref-3">J. Lu, T. Holleis, Y. Zhang, et al. “ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities.” 2024. <a href="https://arxiv.org/abs/2408.04682" target="_blank" rel="noopener">arXiv:2408.04682</a> <a href="#cite-3" aria-label="返回正文引用 3">↩</a></li>
+          <li id="ref-4">J. Qiu, X. Qi, T. Zhang, et al. “Alita: Generalist Agent Enabling Scalable Agentic Reasoning with Minimal Predefinition and Maximal Self-Evolution.” 2025. <a href="https://arxiv.org/abs/2505.20286" target="_blank" rel="noopener">arXiv:2505.20286</a> <a href="#cite-4" aria-label="返回正文引用 4">↩</a></li>
+          <li id="ref-5">R. Shao, S. Z. Shen, J. O. Yin, et al. “Context Language Models.” 2026. <a href="https://arxiv.org/abs/2609.37725" target="_blank" rel="noopener">arXiv:2609.37725</a> <a href="#cite-5" aria-label="返回正文引用 5">↩</a></li>
+        </ol>
+    </div>
+    <footer class="capture-footer"><span>Freehand Harness · Yuke Zhao</span><span>09 / 09</span></footer>
+  </section></div>
+</main>
+<script>
+// Match the Latent Space preview: ?page=3 isolates a card for capture.
+const frames = [...document.querySelectorAll(".capture-frame")];
+const pageNumber = Number(new URLSearchParams(location.search).get("page"));
+if (Number.isInteger(pageNumber) && pageNumber >= 1 && pageNumber <= frames.length) {
+  document.body.classList.add("capture-single");
+  const selectPage = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    const selected = target?.closest(".capture-frame") || frames[pageNumber - 1];
+    frames.forEach(frame => frame.classList.toggle("is-selected", frame === selected));
+  };
+  selectPage();
+  window.addEventListener("hashchange", selectPage);
+}
+</script>
+</body>
+</html>

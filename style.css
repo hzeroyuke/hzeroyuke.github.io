@@ -994,6 +994,8 @@ footer {
   letter-spacing: -0.025em;
 }
 .article-body h2:first-child { margin-top: 0; }
+.article-body h3 { margin: 1.65rem 0 0.55rem; font-size: 1.12em; }
+.article-body [id] { scroll-margin-top: 5rem; }
 .article-body h2::before {
   content: "";
   display: inline-block;
@@ -1005,6 +1007,15 @@ footer {
 .article-body p { color: var(--soft); margin-bottom: 1.05rem; }
 .article-body strong { color: var(--ink); font-weight: 650; }
 .article-body em { color: var(--ink); }
+.article-code {
+  margin: 1.45rem 0;
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--pop-amber);
+  background: var(--bg-2);
+  font: 0.85em/1.65 var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .article-body blockquote {
   margin: 1.45rem 0;
   padding: 0.8rem 1rem 0.8rem 1.15rem;
@@ -1014,6 +1025,7 @@ footer {
   font-size: 0.98em;
 }
 .article-body ul { margin: 0.3rem 0 1.25rem 1.3rem; color: var(--soft); }
+.article-body blockquote ul, .article-body li > ul { margin-bottom: 0; }
 .article-body li { padding: 0.18rem 0; }
 .article-body li::marker { color: var(--pop-blue); }
 .article-equation {
@@ -1043,9 +1055,13 @@ footer {
   border-left: 2px solid var(--line);
   padding-left: 1rem;
 }
-.article-references { list-style: none; margin-left: 0 !important; }
-.article-references li { padding-left: 1.1rem; position: relative; }
-.article-references li::before {
+.article-citation { color: var(--pop-blue); font: 600 0.82em/1 var(--font-ui); }
+.article-citation:target, .article-references li:target { background: var(--bg-2); }
+ol.article-references { margin-left: 1.8rem; color: var(--soft); }
+ol.article-references li::marker { content: "[" counter(list-item) "] "; }
+ul.article-references { list-style: none; margin-left: 0 !important; }
+ul.article-references li { padding-left: 1.1rem; position: relative; }
+ul.article-references li::before {
   content: "↳";
   position: absolute;
   left: 0;

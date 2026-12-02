@@ -1,0 +1,9 @@
+标题：Freehand Harness
+
+正文：
+对于现在的前沿模型而言，harness可能已经从拐杖变成了囚笼
+
+本文主要是来宣传一下帮朋友完成的工作，Freehand，顺便讲一下我们实验上的发现和一些思考
+
+论文：https://arxiv.org/abs/2612.02442
+项目：https://microsoft.github.io/FreeHand/
